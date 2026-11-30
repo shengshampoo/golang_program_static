@@ -5,7 +5,7 @@ RUN apk upgrade
 
 # required CGO compile
 RUN apk add --no-cache \
-  curl git make linux-headers \
+  curl git gcc make linux-headers \
   bash patch pkgconfig xz unzip tar \
   sqlite-static sqlite-dev yarn nodejs npm
 
