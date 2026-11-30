@@ -19,6 +19,7 @@ export API=24
 
 export HOST_CC=$NDK_TOOLCHAIN/clang
 export HOST_CXX=$NDK_TOOLCHAIN/clang++
+mv /usr/bin/cc /usr/bin/cc.old
 ln -sf $NDK_TOOLCHAIN/clang /usr/bin/cc
 
 export CC_aarch64_linux_android=$NDK_TOOLCHAIN/${TARGET}${API}-clang
