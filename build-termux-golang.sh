@@ -10,26 +10,19 @@ mkdir -p /work/artifact
 # https://github.com/HomuHomu833/android-ndk-custom
 curl -sL "https://github.com/HomuHomu833/android-ndk-custom/releases/download/r30/android-ndk-r30-$(uname -m)-linux-musl.tar.xz" | tar x --xz
 
+mv /usr/bin/cc /usr/bin/cc.old
+ln -sf /android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/clang /usr/bin/cc
+export CC="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
+export CXX="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++"
+export AR="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
+export AS=$CC
+export LD="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/ld"
+export RANLIB="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ranlib"
+export STRIP="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+export PATH=/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/:$PATH
 export ANDROID_NDK_HOME="/android-ndk-r30"
 export ANDROID_NDK="/android-ndk-r30"
 export ANDROID_NDK_ROOT="/android-ndk-r30"
-export NDK_TOOLCHAIN=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin
-export TARGET=aarch64-linux-android
-export API=24
-
-export HOST_CC=$NDK_TOOLCHAIN/clang
-export HOST_CXX=$NDK_TOOLCHAIN/clang++
-mv /usr/bin/cc /usr/bin/cc.old
-ln -sf $NDK_TOOLCHAIN/clang /usr/bin/cc
-
-export CC_aarch64_linux_android=$NDK_TOOLCHAIN/${TARGET}${API}-clang
-export CXX_aarch64_linux_android=$NDK_TOOLCHAIN/${TARGET}${API}-clang++
-export AR_aarch64_linux_android=$NDK_TOOLCHAIN/llvm-ar
-export AS_aarch64_linux_android=$CC_aarch64_linux_android
-export LD_aarch64_linux_android=$NDK_TOOLCHAIN/ld
-export RANLIB_aarch64_linux_android=$NDK_TOOLCHAIN//llvm-ranlib
-export STRIP_aarch64_linux_android=$NDK_TOOLCHAIN//llvm-strip
-export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$NDK_TOOLCHAIN/${TARGET}${API}-clang
 
 # iNetspeed
 cd $WORKSPACE
